@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetalAI - Fetal Health Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('predictionForm');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    const btn = document.getElementById('predictBtn');
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+                    btn.disabled = true;
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-heartbeat"></i> FetalAI: Fetal Health Prediction And Monitoring Health</h1>
+        <p>Enter the fetal health parameters to predict the health status. <i class="fas fa-stethoscope"></i></p>
+        
+        <form id="predictionForm" action="/predict" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="baseline_value"><i class="fas fa-wave-square"></i> Baseline Value:</label>
+                    <input type="number" step="0.01" id="baseline_value" name="baseline_value" required>
+                </div>
+                <div class="form-group">
+                    <label for="accelerations"><i class="fas fa-tachometer-alt"></i> Accelerations:</label>
+                    <input type="number" step="0.001" id="accelerations" name="accelerations" required>
+                </div>
+                <div class="form-group">
+                    <label for="fetal_movement"><i class="fas fa-baby"></i> Fetal Movement:</label>
+                    <input type="number" step="0.001" id="fetal_movement" name="fetal_movement" required>
+                </div>
+                <div class="form-group">
+                    <label for="uterine_contractions"><i class="fas fa-heartbeat"></i> Uterine Contractions:</label>
+                    <input type="number" step="0.001" id="uterine_contractions" name="uterine_contractions" required>
+                </div>
+                <div class="form-group">
+                    <label for="light_decelerations"><i class="fas fa-chart-line"></i> Light Decelerations:</label>
+                    <input type="number" step="0.001" id="light_decelerations" name="light_decelerations" required>
+                </div>
+                <div class="form-group">
+                    <label for="severe_decelerations"><i class="fas fa-exclamation-triangle"></i> Severe Decelerations:</label>
+                    <input type="number" step="0.001" id="severe_decelerations" name="severe_decelerations" required>
+                </div>
+                <div class="form-group">
+                    <label for="prolongued_decelerations"><i class="fas fa-clock"></i> Prolongued Decelerations:</label>
+                    <input type="number" step="0.001" id="prolongued_decelerations" name="prolongued_decelerations" required>
+                </div>
+                <div class="form-group">
+                    <label for="abnormal_short_term_variability"><i class="fas fa-chart-bar"></i> Abnormal Short Term Variability:</label>
+                    <input type="number" step="0.01" id="abnormal_short_term_variability" name="abnormal_short_term_variability" required>
+                </div>
+                <div class="form-group">
+                    <label for="mean_value_of_short_term_variability"><i class="fas fa-calculator"></i> Mean Value of Short Term Variability:</label>
+                    <input type="number" step="0.01" id="mean_value_of_short_term_variability" name="mean_value_of_short_term_variability" required>
+                </div>
+                <div class="form-group">
+                    <label for="percentage_of_time_with_abnormal_long_term_variability"><i class="fas fa-percentage"></i> Percentage of Time with Abnormal Long Term Variability:</label>
+                    <input type="number" step="0.01" id="percentage_of_time_with_abnormal_long_term_variability" name="percentage_of_time_with_abnormal_long_term_variability" required>
+                </div>
+                <div class="form-group">
+                    <label for="mean_value_of_long_term_variability"><i class="fas fa-chart-area"></i> Mean Value of Long Term Variability:</label>
+                    <input type="number" step="0.01" id="mean_value_of_long_term_variability" name="mean_value_of_long_term_variability" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_width"><i class="fas fa-expand-arrows-alt"></i> Histogram Width:</label>
+                    <input type="number" step="0.01" id="histogram_width" name="histogram_width" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_min"><i class="fas fa-arrow-down"></i> Histogram Min:</label>
+                    <input type="number" step="0.01" id="histogram_min" name="histogram_min" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_max"><i class="fas fa-arrow-up"></i> Histogram Max:</label>
+                    <input type="number" step="0.01" id="histogram_max" name="histogram_max" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_number_of_peaks"><i class="fas fa-mountain"></i> Histogram Number of Peaks:</label>
+                    <input type="number" id="histogram_number_of_peaks" name="histogram_number_of_peaks" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_number_of_zeroes"><i class="fas fa-zero"></i> Histogram Number of Zeroes:</label>
+                    <input type="number" id="histogram_number_of_zeroes" name="histogram_number_of_zeroes" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_mode"><i class="fas fa-star"></i> Histogram Mode:</label>
+                    <input type="number" step="0.01" id="histogram_mode" name="histogram_mode" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_mean"><i class="fas fa-balance-scale"></i> Histogram Mean:</label>
+                    <input type="number" step="0.01" id="histogram_mean" name="histogram_mean" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_median"><i class="fas fa-sliders-h"></i> Histogram Median:</label>
+                    <input type="number" step="0.01" id="histogram_median" name="histogram_median" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_variance"><i class="fas fa-chart-pie"></i> Histogram Variance:</label>
+                    <input type="number" step="0.01" id="histogram_variance" name="histogram_variance" required>
+                </div>
+                <div class="form-group">
+                    <label for="histogram_tendency"><i class="fas fa-trending-up"></i> Histogram Tendency:</label>
+                    <input type="number" id="histogram_tendency" name="histogram_tendency" required>
+                </div>
+            </div>
+            <button type="submit" id="predictBtn"><i class="fas fa-brain"></i> Predict Fetal Health</button>
+        </form>
+        
+        {% if prediction %}
+        <div class="result {{ 'normal' if prediction == 'Normal' else 'suspect' if prediction == 'Suspect' else 'pathological' }}">
+            <h2><i class="fas fa-chart-line"></i> Prediction Result: {{ prediction }}</h2>
+            <p class="result-message">
+                {% if prediction == 'Normal' %}
+                <i class="fas fa-check-circle"></i> Great! The fetal health appears normal.
+                {% elif prediction == 'Suspect' %}
+                <i class="fas fa-exclamation-triangle"></i> The fetal health is suspect. Please consult a healthcare professional.
+                {% else %}
+                <i class="fas fa-times-circle"></i> The fetal health is pathological. Immediate medical attention is recommended.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
