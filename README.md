@@ -58,20 +58,7 @@ The model uses 21 input features:
 - Mean value of long term variability
 - Histogram width, min, max, number of peaks, zeroes, mode, mean, median, variance, tendency
 
-## File Structure
 
-```
-FetalAI/
-├── app.py                 # Flask application
-├── model.pkl             # Trained model
-├── scaler.pkl            # Feature scaler
-├── templates/
-│   └── index.html        # Main web page
-├── static/
-│   └── style.css         # CSS styling
-└── Training/
-    └── fetal_health_training.ipynb  # Model training notebook
-```
 
 ## Business Requirements
 
